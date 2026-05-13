@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حقك علي عيني يا نور عيني 🥹💗</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffebee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+        /* تصميم الزرار القلب */
+        .heart-btn {
+            background-color: #ff4081;
+            color: white;
+            width: 180px;
+            height: 160px;
+            clip-path: path('M90 15c-20-40-90-30-90 30 0 50 90 100 90 100s90-50 90-100c0-60-70-70-90-30z');
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 20px auto;
+            transition: transform 0.3s, box-shadow 0.3s;
+            line-height: 1.4;
+            text-align: center;
+        }
+        .heart-btn:active {
+            transform: scale(0.9);
+            box-shadow: 0 0 30px #ff4081;
+        }
+
+        #message-area { 
+            display: none; 
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .chat-bubble {
+            background: #fce4ec;
+            padding: 12px 18px;
+            border-radius: 20px 20px 0 20px;
+            margin: 8px 0;
+            text-align: right;
+            display: block;
+            width: fit-content;
+            max-width: 85%;
+            animation: fadeIn 0.6s ease-out;
+            color: #880e4f;
+            border: 1px solid #f8bbd0;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* تأثير العناصر الطائرة */
+        .falling-element {
+            position: fixed;
+            top: -50px;
+            z-index: 999;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .final-text {
+            white-space: pre-line;
+            line-height: 1.8;
+            color: #d81b60;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-card">
+    <div id="start-screen">
+        <h1 style="color: #ad1457;">ابنك و غلط يا مامي 😘💗</h1>
+        <p>عارف إن الشات بنعتبره بيتنا ف ده شات نونو كده لينا يا روح قلبي 🫂🩷</p>
+        <button class="heart-btn" onclick="startEverything(this)">
+            دوسي هنا يا بنوتي يا حبيبت بابا 🩷🥹
+        </button>
+    </div>
+
+    <div id="message-area">
+        <div id="chat-container"></div>
+        <div id="final-message" style="display:none; margin-top: 25px; padding-top: 15px; border-top: 2px dashed #f8bbd0;">
+            <p class="final-text" id="personal-text"></p>
+            <div style="font-size: 40px; animation: pulse 1s infinite;">🫂💗</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const messages = [
+        "كنت قاعد براجع الشات بتاعنا..",
+        "و عرفت اني غلطت في حقك لما بعتلك",
+        "مش حابب إن روحي تشيل مني ",
+        "إنتِ أغلى حاجة عندي..",
+        "انا بجد بحبك اوي يا مريم",
+        "متشيليش مني عشان خاطري يا توتا 🩷",
+        "مش هعمل كده صدقيني تاني ",
+        "عارف و الله اني مش اول مره اعمل كده ",
+        "و ان غلطاتي كتر و كنت عامل كده من فتره",
+        "بس و الله انتي اكتر حاجه انا بحبها ومش عايز اخسرك ابدا يا روح قلبي",
+        "انتي اللي ماليه عيني و قلبي و حياتي كلها",
+        "مريم انا بجد بحبك",
+    ];
+
+    const personalLetter = `توتا يا حبيبت قلبي يا اجمل بنوته في الدنيا كلها يا حته مني 🫂💗
+انتي يا روحي الملكه بتاعتي و اكتر حاجه انا كنت بدعي ربنا عليها 🩷
+انا اثف يا بنوتي يا حبيبتي 🥹
+وعد صدقيني يا مريومتي يا حبيبت قلبي مش هعمل كده تاني 💗
+انتي حلفتي انك مش زعلانه مني بس مش بيهون عليا تبقي مضايقه 
+او شايله او كاتمه جواكي يا روح قلبي  🥹🩷
+انتي مولاتي يا توتا دايما بشوفك ملكه و بحب اعاملك علي كده و علي طول بشوفك حاجه كبيره اويي 💗🫂
+انتي الدنيا باللي فيها يا توتا يا حبيبتي ✨
+حقك عليا انا عشان خاطري متزعليش مني يا حبيبت قلبي يا حياتي كلها 🌹🩷
+متزعليش عشان خاطري مني انا كلبوبك وخدامك واللي يرضيكي هعمله اؤمريني انتي بس يا حبيبتي 💗💗
+انا نفسي اتجوزك بثلعه يا توتا و اعوضك عن غبائي ده كلو وعن كل الحاجات الوحشه اللي بعملها معاكي يا قلبي 
+و اخدك ف حضني يا روحي و اطيب خاطرك يا حبيبت يوني يا حياتي كلها يا ست البنات 👸🩷
+توتا انا بجد بحبك اوي اوي يا روح قلبي  🫀🫶🏻
+حبيبتي انا بعشقك تراب رجليكي يا عيوني 🥹💗
+انا بدمنك و بموت فيكي يا مريم يا حبيبت عمري اللي فات و اللي جاي يا ست البنات 👑💖
+هفضل جنبك طول العمر و مش هسيبك ابدا يا نور عيني 🩷🥹
+انا بحبك ... انا اثف 
+كلبوبك يا مامي #`;
+
+    let index = 0;
+
+    function createFallingElement() {
+        const elements = ['❤️', '💖', '🌹', '🧸', '😘', '🫂', '🌸', '✨'];
+        const el = document.createElement('div');
+        el.className = 'falling-element';
+        el.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+        el.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(el);
+        
+        setTimeout(() => el.remove(), 5000);
+    }
+
+    function startEverything(btn) {
+        // تشغيل تأثير العناصر الطائرة
+        for(let i=0; i<50; i++) {
+            setTimeout(createFallingElement, i * 100);
+        }
+
+        // إخفاء الشاشة الأولى
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('message-area').style.display = 'block';
+        showNextMessage();
+    }
+
+    function showNextMessage() {
+        if (index < messages.length) {
+            let chatBox = document.getElementById('chat-container');
+            let bubble = document.createElement('div');
+            bubble.className = 'chat-bubble';
+            bubble.innerText = messages[index];
+            chatBox.appendChild(bubble);
+            
+            // سكرول تلقائي للأسفل
+            document.getElementById('message-area').scrollTop = document.getElementById('message-area').scrollHeight;
+            
+            index++;
+            setTimeout(showNextMessage, 1800);
+        } else {
+            setTimeout(() => {
+                const finalArea = document.getElementById('final-message');
+                finalArea.style.display = 'block';
+                document.getElementById('personal-text').innerText = personalLetter;
+                document.getElementById('message-area').scrollTop = document.getElementById('message-area').scrollHeight;
+                
+                // استمرار تساقط القلوب بشكل خفيف في النهاية
+                setInterval(createFallingElement, 500);
+            }, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
